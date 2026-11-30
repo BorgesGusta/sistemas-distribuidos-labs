@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: adserver-db
+    environment:
+      POSTGRES_DB: adserver
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+  redis:
+    image: redis:7-alpine
+    container_name: adserver-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+  ad-server:
+    build: ./ad-server
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/adserver
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: secret
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      APP_CACHE_ENABLED: "${APP_CACHE_ENABLED:-false}"
+      APP_CACHE_LOCK_ENABLED: "${APP_CACHE_LOCK_ENABLED:-false}"
+    depends_on:
+      - postgres
+      - redis
+    expose:
+      - "8080"
+  nginx:
+    image: nginx:alpine
+    container_name: adserver-lb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - ad-server

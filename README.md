@@ -20,5 +20,7 @@ Cada diretório é um experimento isolado com infraestrutura própria via Docker
 - k6 (para execução dos testes de estresse)
 
 ### Passo a passo geral
-1. Clone o repositório e entre na pasta do experimento desejado (ex: `cd lab-01-ad-server`).
-2. Siga os comandos de subida e coleta de métricas descritos no `README.md` interno de cada laboratório.
+1. Clone o repositório:
+   git clone https://github.com/BorgesGusta/sistemas-distribuidos-labs.git
+   cd sistemas-distribuidos-labs
+2. Entre na pasta do experimento desejado (ex: `cd lab-01-ad-server`) e siga o roteiro descrito no `README.md` interno.
