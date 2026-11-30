@@ -9,7 +9,7 @@ Cada diretório é um experimento isolado com infraestrutura própria via Docker
 | Nível | Experimento | Contexto Real | Conceitos Testados | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | [Ad Server](./lab-01-ad-server) | Entrega de anúncios sob alta leitura | Load Balancing (Nginx), gargalo stateful no Postgres, Cache-Aside (Redis) e mitigação de Cache Stampede com trava distribuída (SET NX). | Concluído |
-| 02 | Payment Gateway | Checkout e serviço antifraude | Falhas em cascata, injeção de latência (Toxiproxy), Circuit Breaker, Fallback e Chaves de Idempotência. | Planejado |
+| 02 | [Payment Gateway](./lab-02-payment-gateway) | Checkout e serviço antifraude | Falhas em cascata, injeção de latência (Toxiproxy), Circuit Breaker, Fallback e Chaves de Idempotência. | Concluído |
 | 03 | Click Analytics | Contabilização de cliques e views | Ingestão assíncrona com Kafka/RabbitMQ, processamento em lote (batching) e consistência eventual. | Planejado |
 | 04 | Ticket Booking | Venda de ingressos concorrente | Condições de corrida distribuídas (overselling) e bloqueios distribuídos (Distributed Locks). | Planejado |
 

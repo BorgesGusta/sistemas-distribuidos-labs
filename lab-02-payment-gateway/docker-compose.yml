@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: pay-redis
+    ports:
+      - "6379:6379"
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    container_name: pay-toxiproxy
+    ports:
+      - "8474:8474"
+      - "9090:9090"
+
+  antifraud-service:
+    build: ./antifraud-service
+    container_name: pay-antifraud
+    expose:
+      - "8081"
+
+  checkout-service:
+    build: ./checkout-service
+    container_name: pay-checkout
+    ports:
+      - "8080:8080"
+    environment:
+      ANTIFRAUD_URL: http://toxiproxy:9090
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SERVER_TOMCAT_THREADS_MAX: "20"
+      APP_CIRCUIT_BREAKER_ENABLED: "${APP_CIRCUIT_BREAKER_ENABLED:-false}"
+    depends_on:
+      - redis
+      - toxiproxy
+      - antifraud-service
